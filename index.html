@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICT Chapter B1: Input and Output Devices Quiz</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.6; background-color: #f4f4f9; color: #333; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .quiz-container { background: white; padding: 30px; border-radius: 8px; shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; text-align: center; }
+        .question-block { margin-bottom: 30px; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        .question-text { font-weight: bold; font-size: 1.1em; margin-bottom: 15px; }
+        .option { display: block; margin: 10px 0; padding: 10px; background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 4px; cursor: pointer; transition: 0.2s; }
+        .option:hover { background: #e2e6ea; }
+        .feedback { margin-top: 10px; padding: 10px; display: none; border-radius: 4px; font-weight: bold; }
+        .correct { background-color: #d4edda; color: #155724; display: block; }
+        .incorrect { background-color: #f8d7da; color: #721c24; display: block; }
+        .hint-btn { background: #6c757d; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 0.8em; margin-top: 10px; }
+        .hint-text { display: none; font-style: italic; color: #555; margin-top: 5px; font-size: 0.9em; }
+        #score-display { position: sticky; top: 0; background: #2c3e50; color: white; padding: 10px; text-align: center; border-radius: 0 0 8px 8px; margin-bottom: 20px; z-index: 100; }
+    </style>
+</head>
+<body>
+
+<div id="score-display">Score: <span id="current-score">0</span> / 17</div>
+
+<div class="quiz-container">
+    <h1>ICT Practice: I/O Devices</h1>
+    <form id="quizForm"></form>
+</div>
+
+<script>
+const quizData = [
+    {
+        q: "What is the primary function of an input device in a computer system?",
+        options: ["To convert processed information into a human-readable form.", "To provide data and control signals to a computer in computer-readable form.", "To store digital CAD models for 3D printing.", "To increase the data transfer rate of the system unit."],
+        correct: 1,
+        hint: "Think about the direction of data: from the user to the system."
+    },
+    {
+        q: "Which of the following is a security requirement when connecting a Bluetooth device for the first time?",
+        options: ["It must be connected via a USB-C adapter.", "The device needs to be paired up with the host.", "It requires a direct line of sight to transmit data.", "The device must use high power consumption mode."],
+        correct: 1,
+        hint: "This is the 'handshake' process used for wireless security."
+    },
+    {
+        q: "If a scanner uses a color depth of 6 bits per pixel, how many different colors can it represent?",
+        options: ["12 colors", "36 colors", "64 colors", "128 colors"],
+        correct: 2,
+        hint: "Calculate 2 to the power of 6 (2^6)."
+    },
+    {
+        q: "Which pointing device is most suitable for locations with limited physical space?",
+        options: ["Mouse", "Graphics Tablet", "Trackball", "Joystick"],
+        correct: 2,
+        hint: "Which device stays stationary while you move a part of it?"
+    },
+    {
+        q: "An image is scanned with a high 'Color Depth'. What does this refer to?",
+        options: ["The number of pixels per inch (PPI).", "The speed at which the scanner moves.", "The number of bits used to represent the color of a pixel.", "The accuracy of OCR software."],
+        correct: 2,
+        hint: "Depth relates to the amount of data stored per pixel."
+    },
+    {
+        q: "What is an advantage of a QR code reader over a traditional Barcode reader?",
+        options: ["It can be read in any direction or orientation.", "It does not require a direct line of sight.", "It uses radio waves.", "It is cheaper to implement."],
+        correct: 0,
+        hint: "Think about the 2D square shape vs 1D horizontal lines."
+    },
+    {
+        q: "Which is true regarding RFID technology?",
+        options: ["Tags can only be read one at a time.", "Data is always read-only.", "Readers have shorter distance than barcodes.", "Tags use radio waves to communicate."],
+        correct: 3,
+        hint: "The 'R' in RFID stands for Radio."
+    },
+    {
+        q: "Why use a Thermal Printer for receipts instead of Dot-matrix?",
+        options: ["More durable receipts.", "Quieter and faster.", "High-quality color graphics.", "Uses cheaper carbon powder."],
+        correct: 1,
+        hint: "Think about the environment of a busy checkout counter."
+    },
+    {
+        q: "Which VDU specification is measured in Hertz (Hz)?",
+        options: ["Resolution", "Refresh rate", "Response time", "Contrast ratio"],
+        correct: 1,
+        hint: "Frequency units measure how often a screen updates per second."
+    },
+    {
+        q: "Which interface transmits both HD video and audio in one cable?",
+        options: ["VGA", "DVI", "HDMI", "USB-B"],
+        correct: 2,
+        hint: "Standard for modern TVs and monitors."
+    },
+    {
+        q: "Which printer is best for multi-part forms (carbon copies)?",
+        options: ["Inkjet", "Laser", "Dot-matrix", "Thermal"],
+        correct: 2,
+        hint: "Requires a physical 'impact' to press through layers."
+    },
+    {
+        q: "What is a disadvantage of OLED monitors compared to LCD?",
+        options: ["Narrower viewing angles", "Slower response times", "Limited lifespan", "Bulkier design"],
+        correct: 2,
+        hint: "Organic materials degrade over time."
+    },
+    {
+        q: "Which technology emulates a contactless card on a smartphone?",
+        options: ["Bluetooth", "NFC", "OCR", "Biometrics"],
+        correct: 1,
+        hint: "Stands for 'Near Field Communication'."
+    },
+    {
+        q: "Why is USB-C more user-friendly than previous versions?",
+        options: ["It can be plugged in upside down.", "It doesn't need drivers.", "It is analog-only.", "It has the lowest speed."],
+        correct: 0,
+        hint: "Look at the physical shape of the connector."
+    },
+    {
+        q: "Which device collects 3D shape data of physical objects?",
+        options: ["3D Printer", "3D Scanner", "Plotter", "Gyroscope"],
+        correct: 1,
+        hint: "Captures data from the real world into the computer."
+    },
+    {
+        q: "What is a disadvantage of OCR software?",
+        options: ["Makes text uneditable.", "Result may not be 100% accurate.", "Increases file size.", "Only works with handwriting."],
+        correct: 1,
+        hint: "Computers sometimes struggle to read blurry text perfectly."
+    },
+    {
+        q: "What handles encryption and storage inside a Smart ID card?",
+        options: ["Magnetic stripe", "Contactless antenna", "Chip with processor and memory", "Bar code label"],
+        correct: 2,
+        hint: "This part makes the card 'Smart'."
+    }
+];
+
+let score = 0;
+const answeredQuestions = new Set();
+const form = document.getElementById('quizForm');
+
+quizData.forEach((data, index) => {
+    const qDiv = document.createElement('div');
+    qDiv.className = 'question-block';
+    qDiv.innerHTML = `
+        <div class="question-text">${index + 1}. ${data.q}</div>
+        ${data.options.map((opt, i) => `
+            <div class="option" onclick="checkAnswer(${index}, ${i}, this)">${opt}</div>
+        `).join('')}
+        <button type="button" class="hint-btn" onclick="toggleHint(${index})">Show Hint</button>
+        <div id="hint-${index}" class="hint-text">${data.hint}</div>
+        <div id="feedback-${index}" class="feedback"></div>
+    `;
+    form.appendChild(qDiv);
+});
+
+function toggleHint(index) {
+    const hint = document.getElementById(`hint-${index}`);
+    hint.style.display = hint.style.display === 'block' ? 'none' : 'block';
+}
+
+function checkAnswer(qIdx, choiceIdx, element) {
+    if (answeredQuestions.has(qIdx)) return; 
+
+    const feedback = document.getElementById(`feedback-${qIdx}`);
+    const isCorrect = choiceIdx === quizData[qIdx].correct;
+    
+    if (isCorrect) {
+        feedback.innerText = "Correct!";
+        feedback.className = "feedback correct";
+        element.style.background = "#d4edda";
+        score++;
+        document.getElementById('current-score').innerText = score;
+        answeredQuestions.add(qIdx);
+    } else {
+        feedback.innerText = "Incorrect. Try again!";
+        feedback.className = "feedback incorrect";
+        element.style.background = "#f8d7da";
+    }
+}
+</script>
+</body>
+</html>
